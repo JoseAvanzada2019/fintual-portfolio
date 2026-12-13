@@ -4,29 +4,6 @@ USO DE IA EN ESTE DESAFÍO
 Esto es un resumen de cómo usé Claude (Anthropic) durante el desarrollo.
 La conversación completa, sin editar, está en: <link a la conversación>
 
-1. Diseño
-   Definimos juntos las decisiones principales:
-   - rebalance() puro que devuelve órdenes; apply() las ejecuta.
-   - Una sola foto de precios por rebalanceo.
-   - Stock recibe un proveedor de precios inyectable.
-   - Acciones fuera de la asignación se venden completas.
-   - Redondeo hacia abajo para nunca gastar más caja de la disponible.
-   - Umbral min_trade_value para evitar órdenes ínfimas.
-
-2. Implementación y tests
-   Claude generó la primera versión del código y los tests. Al correrlos,
-   un test de min_trade_value no probaba realmente el caso que decía
-   (ninguna orden se saltaba); se corrigió para cubrir el escenario donde se
-   omite una venta chica y las compras deben recortarse a la caja real.
-
-3. Revisión
-   Revisé el código, las decisiones y el README antes de entregarlo.
-
-PROMPTS DE EJEMPLO
-------------------
-(Reconstruidos a modo ilustrativo, no son textuales. Los prompts reales
-están en la conversación enlazada arriba.)
-
 - Diseño: "Necesito una clase Portfolio con una asignación objetivo y un
   método rebalance. Propón un diseño donde calcular el plan no modifique el
   portafolio y otro método lo ejecute. Usa Decimal para los montos."
