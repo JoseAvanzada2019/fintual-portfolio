@@ -92,7 +92,6 @@ class Portfolio:
         self.cash = _dec(self.cash)
         self._validate()
 
-    # ---------------------------------------------------------------- checks
     def _validate(self) -> None:
         if not self.allocation:
             raise ValueError("Allocation cannot be empty")
@@ -108,7 +107,6 @@ class Portfolio:
         if self.cash < 0:
             raise ValueError("Cash cannot be negative")
 
-    # ------------------------------------------------------------- valuation
     def _price_snapshot(self) -> dict[Stock, Decimal]:
         universe = set(self.holdings) | set(self.allocation)
         return {stock: stock.current_price() for stock in universe}
@@ -125,7 +123,6 @@ class Portfolio:
             return {s: Decimal("0") for s in prices}
         return {s: self.holdings.get(s, Decimal("0")) * prices[s] / total for s in prices}
 
-    # ------------------------------------------------------------- rebalance
     def rebalance(self, *, fractional: bool = True, min_trade_value: Number = 0) -> RebalancePlan:
         """Return the orders needed to move the portfolio to its allocation.
 
@@ -177,7 +174,6 @@ class Portfolio:
             available -= shares * order.price
         return fitted
 
-    # ----------------------------------------------------------------- apply
     def apply(self, plan: RebalancePlan) -> None:
         """Execute a plan at the prices it was computed with."""
         for order in plan.orders:  # sells come first, funding the buys
