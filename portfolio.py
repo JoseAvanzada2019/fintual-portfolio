@@ -36,7 +36,6 @@ MONEY_PRECISION = Decimal("0.01")
 
 
 def _dec(value: Number) -> Decimal:
-    # str() first so a float like 0.1 becomes Decimal("0.1"), not 0.1000000000000000055...
     return value if isinstance(value, Decimal) else Decimal(str(value))
 
 
