@@ -21,3 +21,24 @@ La conversación completa, sin editar, está en: <link a la conversación>
 
 3. Revisión
    Revisé el código, las decisiones y el README antes de entregarlo.
+
+PROMPTS DE EJEMPLO
+------------------
+(Reconstruidos a modo ilustrativo, no son textuales. Los prompts reales
+están en la conversación enlazada arriba.)
+
+- Diseño: "Necesito una clase Portfolio con una asignación objetivo y un
+  método rebalance. Propón un diseño donde calcular el plan no modifique el
+  portafolio y otro método lo ejecute. Usa Decimal para los montos."
+
+- Precios: "Haz que Stock reciba un proveedor de precios inyectable para
+  poder testear sin depender de datos reales, y que rebalance use una sola
+  foto de precios."
+
+- Casos borde: "¿Qué pasa con acciones que tengo pero no están en la
+  asignación, con órdenes muy chicas y con el redondeo? No quiero gastar
+  más caja de la disponible."
+
+- Tests: "Escribe tests con pytest que cubran estos casos." Luego, al
+  revisar: "Este test de min_trade_value no omite ninguna orden; corrígelo
+  para que pruebe una venta chica omitida y compras recortadas a la caja."
